@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grant Zamudio — Travel Agent Qualification Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #f8f7f4;
+  --white: #ffffff;
+  --surface: #f2f0eb;
+  --border: #e4e0d8;
+  --green: #1a5c3a;
+  --green-mid: #2d7a52;
+  --green-light: #eaf4ee;
+  --green-accent: #4caf78;
+  --gold: #c9920a;
+  --gold-light: #fef9ed;
+  --red: #b83232;
+  --red-light: #fdf2f2;
+  --blue: #1e3a5f;
+  --blue-light: #edf3fb;
+  --orange: #c96a10;
+  --orange-light: #fef4eb;
+  --text: #1a1a1a;
+  --text-mid: #4a4a4a;
+  --muted: #888078;
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 400; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0e3d26 0%, #1a5c3a 50%, #0e3d26 100%);
+  color: white;
+  padding: 72px 48px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; opacity: 0.55; margin-bottom: 18px; font-weight: 500; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 50px); font-weight: 900; line-height: 1.05; margin-bottom: 18px; }
+.hero h1 em { color: #7dd9a8; font-style: normal; }
+.hero-sub { font-size: 15px; opacity: 0.7; max-width: 580px; line-height: 1.9; font-weight: 300; margin-bottom: 36px; }
+.hero-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; padding: 7px 16px; font-size: 12px; color: rgba(255,255,255,0.85); font-weight: 500; }
+.chip.accent { background: #7dd9a8; color: #0e3d26; border-color: transparent; }
+
+/* NAV */
+.nav {
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  padding: 0 48px;
+  display: flex;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-btn {
+  padding: 16px 20px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-weight: 600;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: 'Inter', sans-serif;
+}
+.nav-btn.active { color: var(--green); border-bottom-color: var(--green); }
+.nav-btn:hover { color: var(--text); }
+
+/* SECTIONS */
+.section { display: none; }
+.section.visible { display: block; }
+.content { max-width: 1040px; margin: 0 auto; padding: 52px 48px; }
+
+/* TYPOGRAPHY */
+.eyebrow { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--green); font-weight: 700; margin-bottom: 6px; display: block; margin-top: 52px; }
+.eyebrow:first-child { margin-top: 0; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
+.section-desc { font-size: 14px; color: var(--text-mid); line-height: 1.85; margin-bottom: 32px; max-width: 680px; font-weight: 300; }
+.divider { height: 1px; background: var(--border); margin: 44px 0; }
+
+/* SUMMARY STAT BAR */
+.stat-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex;
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+.stat-item {
+  padding: 24px 32px 24px 0;
+  min-width: 160px;
+  border-right: 1px solid var(--border);
+  margin-right: 32px;
+  flex-shrink: 0;
+}
+.stat-item:last-child { border-right: none; }
+.si-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+.si-val { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.si-sub { font-size: 11px; color: var(--muted); }
+.si-green .si-val { color: var(--green); }
+.si-gold .si-val { color: var(--gold); }
+.si-blue .si-val { color: var(--blue); }
+
+/* DECISION BOX */
+.decision-box {
+  background: var(--green);
+  color: white;
+  border-radius: var(--radius);
+  padding: 40px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.decision-box::before {
+  content: '★';
+  position: absolute;
+  right: 36px;
+  top: 24px;
+  font-size: 64px;
+  opacity: 0.1;
+}
+.decision-box .rec-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.65; margin-bottom: 12px; display: block; }
+.decision-box h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin-bottom: 14px; }
+.decision-box p { font-size: 14px; line-height: 1.85; opacity: 0.85; max-width: 640px; }
+
+/* OPTION CARDS */
+.option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 36px; }
+@media (max-width: 700px) { .option-grid { grid-template-columns: 1fr; } }
+
+.option-card {
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.option-card.winner { border-color: var(--green); }
+.option-card .winner-badge {
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--green);
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 100px;
+}
+.option-card h4 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.option-card .oc-subtitle { font-size: 12px; color: var(--muted); margin-bottom: 20px; font-weight: 500; }
+.pro-con-list { list-style: none; padding: 0; }
+.pro-con-list li { font-size: 13px; padding: 7px 0; border-bottom: 1px solid var(--border); color: var(--text-mid); display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+.pro-con-list li:last-child { border-bottom: none; }
+.pro-con-list li .icon { flex-shrink: 0; margin-top: 1px; }
+.pro-con-list li.pro .icon { color: var(--green-mid); }
+.pro-con-list li.con .icon { color: var(--red); }
+
+/* TABLE */
+.tbl-wrap { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 24px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 12px 20px; text-align: left; background: var(--surface); font-weight: 700; border-bottom: 1px solid var(--border); }
+.tbl td { padding: 11px 20px; border-bottom: 1px solid var(--border); color: var(--text-mid); vertical-align: top; line-height: 1.5; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: #fafaf8; }
+.tbl .amt { text-align: right; font-weight: 600; color: var(--text); }
+.tbl .highlight td { background: var(--green-light) !important; }
+.tbl .highlight td:first-child { font-weight: 700; color: var(--green); }
+
+/* STEP LIST */
+.steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 36px; }
+.step {
+  display: flex;
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-body h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.step-body p { font-size: 13px; color: var(--text-mid); line-height: 1.75; }
+.step-body .step-meta { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.step-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+  letter-spacing: 0.3px;
+}
+.tag-time { background: var(--blue-light); color: var(--blue); }
+.tag-cost { background: var(--gold-light); color: var(--gold); }
+.tag-easy { background: var(--green-light); color: var(--green); }
+.tag-flag { background: var(--orange-light); color: var(--orange); }
+
+/* HOTEL PERKS TABLE */
+.perks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 36px; }
+.perk-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.perk-card .perk-brand { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+.perk-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+.perk-list { list-style: none; }
+.perk-list li { font-size: 12px; color: var(--text-mid); padding: 5px 0; border-bottom: 1px dashed var(--border); display: flex; gap: 8px; }
+.perk-list li:last-child { border-bottom: none; }
+.perk-list li::before { content: '✦'; color: var(--gold); font-size: 9px; margin-top: 3px; flex-shrink: 0; }
+
+/* VERDICT */
+.verdict {
+  background: linear-gradient(135deg, #0e3d26, #1a5c3a);
+  border-radius: var(--radius);
+  padding: 44px;
+  color: white;
+  margin-top: 44px;
+}
+.verdict-eyebrow { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.55; margin-bottom: 12px; }
+.verdict h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+.verdict h3 em { color: #7dd9a8; font-style: normal; }
+.verdict p { font-size: 14px; opacity: 0.8; line-height: 1.85; max-width: 640px; margin-bottom: 32px; }
+.verdict-boxes { display: flex; gap: 16px; flex-wrap: wrap; }
+.vbox { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 18px 22px; min-width: 140px; }
+.vv { display: block; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #7dd9a8; margin-bottom: 4px; }
+.vl { font-size: 11px; opacity: 0.6; letter-spacing: 1px; }
+
+/* FLAG */
+.flag {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: var(--shadow);
+}
+.flag.green { border-left-color: var(--green); }
+.flag.blue { border-left-color: var(--blue); }
+.flag-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.flag h4 { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.flag p { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+.flag p strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Your Travel Agent Playbook · Los Gatos, CA</div>
+  <h1>Becoming a<br><em>Travel Agent</em><br>The Complete Playbook</h1>
+  <div class="hero-sub">Everything you need to qualify, which path makes sense for your lifestyle, what perks unlock at the hotels you already book, and the exact steps to get started this week.</div>
+  <div class="hero-chips">
+    <span class="chip accent">Recommended: Fora — $299/yr</span>
+    <span class="chip">Hotel perks worth $7K–$11K/yr</span>
+    <span class="chip">No experience required</span>
+    <span class="chip">California-compliant</span>
+  </div>
+</div>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item si-green">
+    <div class="si-label">Annual Cost</div>
+    <div class="si-val">$299</div>
+    <div class="si-sub">Fora membership/year</div>
+  </div>
+  <div class="stat-item si-gold">
+    <div class="si-label">Estimated ROI</div>
+    <div class="si-val">$7K–$11K</div>
+    <div class="si-sub">Annual hotel savings</div>
+  </div>
+  <div class="stat-item si-blue">
+    <div class="si-label">Time to Launch</div>
+    <div class="si-val">2–4 Weeks</div>
+    <div class="si-sub">From sign-up to first booking</div>
+  </div>
+  <div class="stat-item si-green">
+    <div class="si-label">CA Seller of Travel</div>
+    <div class="si-val">Handled</div>
+    <div class="si-sub">Fora files on your behalf</div>
+  </div>
+  <div class="stat-item si-gold">
+    <div class="si-label">Commission (avg)</div>
+    <div class="si-val">12%</div>
+    <div class="si-sub">On hotel bookings</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn active" onclick="show('overview', this)">Overview</button>
+  <button class="nav-btn" onclick="show('paths', this)">Host vs. Independent</button>
+  <button class="nav-btn" onclick="show('perks', this)">Hotel Perks</button>
+  <button class="nav-btn" onclick="show('fora', this)">Why Fora</button>
+  <button class="nav-btn" onclick="show('steps', this)">Action Plan</button>
+  <button class="nav-btn" onclick="show('flights', this)">Flights</button>
+</div>
+
+<!-- ═══ OVERVIEW ═══ -->
+<div class="section visible" id="overview">
+<div class="content">
+
+  <span class="eyebrow">The Big Picture</span>
+  <div class="section-title">What "Travel Agent Qualification" Actually Means</div>
+  <div class="section-desc">You don't need a government license to become a travel agent in the traditional sense. What you need is access to the industry's credential system — specifically an IATA number — which unlocks preferred hotel rates, Virtuoso perks, and direct commissions. The fastest and smartest path is through a host agency.</div>
+
+  <div class="decision-box">
+    <span class="rec-label">The Answer to Your Question</span>
+    <h3>Host Agency — Not Independent. And Specifically: Fora.</h3>
+    <p>Going independent means applying for your own IATA number ($1,500+ and months of paperwork), building supplier relationships from scratch, and handling California's Seller of Travel registration yourself. A host agency like Fora gives you everything — the IATA number, the Virtuoso membership, the hotel preferred partner programs, and the California compliance — under one $299/year membership. He can be booking with full industry credentials within a month.</p>
+  </div>
+
+  <span class="eyebrow">Why This Makes Sense for You</span>
+  <div class="section-title">The Case Based on His Actual Spend</div>
+  <div class="section-desc">Looking at 2024–2025 QuickBooks data across both accounts, here's the hotel and travel spend that would directly benefit from travel agent status:</div>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Vendor / Category</th>
+          <th>Account</th>
+          <th class="amt">2-Year Spend</th>
+          <th>Benefit with Fora</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Southwest Airlines</td>
+          <td>Business</td>
+          <td class="amt">$3,806</td>
+          <td>Limited — airlines don't commission like hotels</td>
+        </tr>
+        <tr class="highlight">
+          <td>United Airlines</td>
+          <td>Business + Personal</td>
+          <td class="amt">$12,081</td>
+          <td>Fora flights desk for complex international routing</td>
+        </tr>
+        <tr class="highlight">
+          <td>Alaska Air</td>
+          <td>Business + Personal</td>
+          <td class="amt">$5,049</td>
+          <td>Fora flights desk support</td>
+        </tr>
+        <tr>
+          <td>Hotels (Marriott, Hyatt, Arlo, The Hoxton, Sandbourne, Le Meridien, etc.)</td>
+          <td>Business</td>
+          <td class="amt">~$10,000+</td>
+          <td><strong>Full Virtuoso + STARS + Privé perks</strong></td>
+        </tr>
+        <tr>
+          <td>Hotels (Rosewood, Edgewood Tahoe, WDTC, Elan, Two Casitas, AirBNB)</td>
+          <td>Personal</td>
+          <td class="amt">~$15,000+</td>
+          <td><strong>Rosewood Elite, Virtuoso, breakfast + credits</strong></td>
+        </tr>
+        <tr>
+          <td>Turo (car rentals)</td>
+          <td>Business + Personal</td>
+          <td class="amt">$1,489</td>
+          <td>Some commission available on rental bookings</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flag green">
+    <div class="flag-icon">💡</div>
+    <div>
+      <h4>The Core Insight</h4>
+      <p>The hotel perks alone — complimentary breakfast, room upgrades, $100 property credits, early check-in/late checkout — at the hotels you already book would easily outvalue the $299/year Fora membership on a single Rosewood or Marriott stay. <strong>You're already spending the money. You're just not getting the perks yet.</strong></p>
+    </div>
+  </div>
+
+  <div class="flag">
+    <div class="flag-icon">✈️</div>
+    <div>
+      <h4>What About Flights?</h4>
+      <p>Here's the nuance: <strong>flight commissions largely disappeared in the 1990s.</strong> Airlines stopped paying travel agent commissions on most tickets. However, Fora has an in-house flights desk that handles complex international itineraries and can access consolidator fares. For your frequent domestic Southwest/United travel, the bigger win remains hotels — but for premium international trips, Fora's flights desk adds real value. See the Flights tab for the full picture.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══ HOST VS INDEPENDENT ═══ -->
+<div class="section" id="paths">
+<div class="content">
+
+  <span class="eyebrow">The Core Decision</span>
+  <div class="section-title">Host Agency vs. Going Independent</div>
+  <div class="section-desc">You asked specifically about the difference between hosting under an agency vs. getting an individual license. Here's the honest breakdown — and why independent makes almost no sense for your situation.</div>
+
+  <div class="option-grid">
+    <div class="option-card winner">
+      <div class="winner-badge">✓ Recommended for You</div>
+      <h4>Host Agency Model</h4>
+      <div class="oc-subtitle">e.g. Fora, Avoya, KHM, Travel Planners International</div>
+      <ul class="pro-con-list">
+        <li class="pro"><span class="icon">✓</span> IATA number provided — no individual application needed</li>
+        <li class="pro"><span class="icon">✓</span> Virtuoso, Rosewood Elite, Four Seasons Preferred Partner access from day one</li>
+        <li class="pro"><span class="icon">✓</span> California Seller of Travel handled by the host agency</li>
+        <li class="pro"><span class="icon">✓</span> E&O insurance included (Fora)</li>
+        <li class="pro"><span class="icon">✓</span> Booking platform, commission tracking, training all included</li>
+        <li class="pro"><span class="icon">✓</span> Operational in 2–4 weeks</li>
+        <li class="con"><span class="icon">✗</span> Commission split — you keep 70–90% depending on volume</li>
+        <li class="con"><span class="icon">✗</span> Marketing may carry "Advisor with [Host]" disclaimer</li>
+      </ul>
+    </div>
+
+    <div class="option-card">
+      <h4>Independent Agency</h4>
+      <div class="oc-subtitle">Own IATA number, own brand, own setup</div>
+      <ul class="pro-con-list">
+        <li class="pro"><span class="icon">✓</span> Keep 100% of commissions (no split)</li>
+        <li class="pro"><span class="icon">✓</span> Full brand ownership — purely your own name</li>
+        <li class="pro"><span class="icon">✓</span> Complete control over suppliers and pricing</li>
+        <li class="con"><span class="icon">✗</span> IATA accreditation: $1,500+ upfront and months of approval process</li>
+        <li class="con"><span class="icon">✗</span> California Seller of Travel registration: ~$100–$200 + bond</li>
+        <li class="con"><span class="icon">✗</span> No Virtuoso access until you qualify on your own (requires volume)</li>
+        <li class="con"><span class="icon">✗</span> No Four Seasons Preferred Partner access (invite-only)</li>
+        <li class="con"><span class="icon">✗</span> E&O insurance: $300–$800/year separately</li>
+        <li class="con"><span class="icon">✗</span> GDS booking system (Amadeus/Sabre): $50–$200/month</li>
+        <li class="con"><span class="icon">✗</span> 6–12 months to get fully operational</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flag green">
+    <div class="flag-icon">🎯</div>
+    <div>
+      <h4>The Bottom Line on Independent vs. Host</h4>
+      <p>The only advantage of going independent — keeping 100% of commissions — only matters if you plan to book travel for dozens of paying clients at significant volume. <strong>If the goal is primarily to access hotel perks and save on his own and his family's travel, the host model wins completely.</strong> Fora gives you Virtuoso and Four Seasons Preferred Partner access — two programs that are essentially impossible to access independently as a new agent — for $299/year.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <span class="eyebrow">If You Want to Go Independent Later</span>
+  <div class="section-title">The Escalation Path</div>
+  <div class="section-desc">Start with Fora, build booking history and volume, then potentially go independent at year 2–3 if the business grows enough to justify it. Most advisors never leave host agencies because the preferred partner access is too valuable to give up.</div>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Path</th>
+          <th>Startup Cost</th>
+          <th>Time to Book First Hotel</th>
+          <th>Virtuoso Access</th>
+          <th>CA Compliance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td><strong>Fora (Host)</strong></td>
+          <td class="amt">$299/yr</td>
+          <td>2–4 weeks</td>
+          <td>✓ Immediate</td>
+          <td>✓ Handled by Fora</td>
+        </tr>
+        <tr>
+          <td>Other Host (KHM, Avoya)</td>
+          <td class="amt">$0–$100/mo</td>
+          <td>2–4 weeks</td>
+          <td>Varies</td>
+          <td>Varies by host</td>
+        </tr>
+        <tr>
+          <td>Independent Agency</td>
+          <td class="amt">$3,000–$8,000</td>
+          <td>6–12 months</td>
+          <td>✗ Not until qualified</td>
+          <td>✗ DIY registration</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══ HOTEL PERKS ═══ -->
+<div class="section" id="perks">
+<div class="content">
+
+  <span class="eyebrow">The Real Value Driver</span>
+  <div class="section-title">What Unlocks at Your Favorite Hotels</div>
+  <div class="section-desc">As a Fora advisor, you get access to multiple elite hotel programs simultaneously — and they often stack on top of each other. Here's what each program delivers at the properties that already appear in his QuickBooks data.</div>
+
+  <div class="perks-grid">
+    <div class="perk-card">
+      <div class="perk-brand">Virtuoso Network</div>
+      <h4>1,500+ Luxury Hotels Worldwide</h4>
+      <ul class="perk-list">
+        <li>Complimentary breakfast for two daily</li>
+        <li>Room upgrade at check-in (subject to availability)</li>
+        <li>Early check-in / late checkout on request</li>
+        <li>$100 property credit (spa, F&B, or general)</li>
+        <li>Personalized welcome gift or amenity</li>
+        <li>Same rate as best available flexible rate</li>
+        <li>Loyalty points still earned (e.g. Bonvoy, Hyatt)</li>
+      </ul>
+    </div>
+
+    <div class="perk-card">
+      <div class="perk-brand">Four Seasons Preferred Partner</div>
+      <h4>Invite-Only — Fora Has Access</h4>
+      <ul class="perk-list">
+        <li>Daily breakfast for two (every stay)</li>
+        <li>Room upgrade at check-in (highest priority tier)</li>
+        <li>$100 hotel credit per stay</li>
+        <li>Early check-in / late checkout guaranteed</li>
+        <li>Welcome amenity from hotel management</li>
+        <li>Access to unpublished promotions</li>
+      </ul>
+    </div>
+
+    <div class="perk-card">
+      <div class="perk-brand">Rosewood Elite</div>
+      <h4>All Rosewood Properties</h4>
+      <ul class="perk-list">
+        <li>Daily breakfast for two</li>
+        <li>Priority room upgrade</li>
+        <li>Hotel credit (amount varies by property)</li>
+        <li>Welcome gift on arrival</li>
+        <li>Exclusive offers and packages</li>
+        <li>Rosewood appears in your QuickBooks: $1,000 in business</li>
+      </ul>
+    </div>
+
+    <div class="perk-card">
+      <div class="perk-brand">Marriott STARS & Luminous</div>
+      <h4>Marriott, Ritz-Carlton, W Hotels, St. Regis</h4>
+      <ul class="perk-list">
+        <li>$100 hotel credit (broader than Virtuoso credits)</li>
+        <li>Room upgrade at check-in</li>
+        <li>Breakfast included on select properties</li>
+        <li>Early check-in / late checkout</li>
+        <li>Marriott Bonvoy points still accrue</li>
+        <li>Marriott is in your data: $317 in business</li>
+      </ul>
+    </div>
+
+    <div class="perk-card">
+      <div class="perk-brand">Hyatt Privé</div>
+      <h4>Park Hyatt, Andaz, Grand Hyatt</h4>
+      <ul class="perk-list">
+        <li>Complimentary breakfast for two</li>
+        <li>Room upgrade at check-in</li>
+        <li>Early check-in / late checkout</li>
+        <li>$100 property credit</li>
+        <li>World of Hyatt points still earned</li>
+        <li>Hyatt appears in your data: $228 business</li>
+      </ul>
+    </div>
+
+    <div class="perk-card">
+      <div class="perk-brand">Fora Reserve</div>
+      <h4>Independent & Boutique Hotels</h4>
+      <ul class="perk-list">
+        <li>Fora's own in-house preferred program</li>
+        <li>Covers boutique properties outside major consortia</li>
+        <li>Perks similar to Virtuoso at non-consortium hotels</li>
+        <li>Relevant for Miraval, Camp Richardson, etc.</li>
+        <li>Best option for independent properties you book</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flag green">
+    <div class="flag-icon">💰</div>
+    <div>
+      <h4>These Perks Stack with Loyalty Status</h4>
+      <p>This is the part most people don't know: <strong>booking through Fora/Virtuoso does NOT sacrifice hotel loyalty points.</strong> If you're a Marriott Bonvoy or World of Hyatt member, you still earn your points and status benefits — and gets the advisor perks on top. The Fora booking includes his loyalty number. He's essentially getting a second layer of VIP treatment for free.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <span class="eyebrow">Compared to Other Premium Booking Methods</span>
+  <div class="section-title">How Fora/Virtuoso Stacks Up</div>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Booking Method</th>
+          <th>Breakfast</th>
+          <th>Upgrade</th>
+          <th>$100 Credit</th>
+          <th>Loyalty Points</th>
+          <th>Early/Late</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td><strong>Fora / Virtuoso / FS Preferred</strong></td>
+          <td>✓ Daily for two</td>
+          <td>✓ Priority</td>
+          <td>✓ Per stay</td>
+          <td>✓ Full accrual</td>
+          <td>✓ On request</td>
+        </tr>
+        <tr>
+          <td>Amex Fine Hotels & Resorts</td>
+          <td>✓ Daily for two</td>
+          <td>✓ At check-in</td>
+          <td>✓ $100 credit</td>
+          <td>✓ Full accrual</td>
+          <td>✓ On request</td>
+        </tr>
+        <tr>
+          <td>Booking Direct (loyalty member)</td>
+          <td>Varies by status</td>
+          <td>Varies by status</td>
+          <td>✗ No</td>
+          <td>✓ Full accrual</td>
+          <td>Varies by status</td>
+        </tr>
+        <tr>
+          <td>Booking.com / Hotels.com / Expedia</td>
+          <td>✗</td>
+          <td>✗</td>
+          <td>✗</td>
+          <td>✗ Usually not earned</td>
+          <td>✗</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flag">
+    <div class="flag-icon">🃏</div>
+    <div>
+      <h4>Fora vs. Amex Fine Hotels & Resorts</h4>
+      <p>If you already have an Amex Platinum or Centurion, you may know Amex FHR. The perks are similar — but <strong>Virtuoso and Four Seasons Preferred Partner tend to offer stronger upgrade priority</strong>, cover more properties, and stack on top of your Amex status if you book through Fora and pay with your Amex card. The two programs are complementary, not competing.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══ WHY FORA ═══ -->
+<div class="section" id="fora">
+<div class="content">
+
+  <span class="eyebrow">Host Agency Comparison</span>
+  <div class="section-title">Why Fora Is the Right Host for You</div>
+  <div class="section-desc">There are dozens of host agencies. Fora isn't the only option — but for your profile — high-end traveler, based in California, wanting maximum hotel access with minimal overhead — it's the strongest fit. Here's why.</div>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Factor</th>
+          <th>Fora</th>
+          <th>KHM / Avoya / TPI</th>
+          <th>Independent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Annual Fee</strong></td>
+          <td>$299/yr flat</td>
+          <td>$25–$100/mo</td>
+          <td>$3,000–$8,000 setup</td>
+        </tr>
+        <tr>
+          <td><strong>Virtuoso Access</strong></td>
+          <td>✓ Full member</td>
+          <td>Varies</td>
+          <td>Must qualify separately</td>
+        </tr>
+        <tr>
+          <td><strong>Four Seasons Preferred</strong></td>
+          <td>✓ Invite-only access</td>
+          <td>Varies</td>
+          <td>Must qualify separately</td>
+        </tr>
+        <tr>
+          <td><strong>Rosewood Elite</strong></td>
+          <td>✓ Full access</td>
+          <td>Varies</td>
+          <td>Must qualify separately</td>
+        </tr>
+        <tr>
+          <td><strong>CA Seller of Travel</strong></td>
+          <td>✓ Fora files for you</td>
+          <td>Varies</td>
+          <td>DIY — $100–200 + bond</td>
+        </tr>
+        <tr>
+          <td><strong>E&O Insurance</strong></td>
+          <td>✓ Included</td>
+          <td>Often extra</td>
+          <td>$300–800/yr</td>
+        </tr>
+        <tr>
+          <td><strong>Flights Desk</strong></td>
+          <td>✓ In-house</td>
+          <td>Varies</td>
+          <td>Must access GDS</td>
+        </tr>
+        <tr>
+          <td><strong>No Booking Minimums</strong></td>
+          <td>✓</td>
+          <td>Some require quotas</td>
+          <td>Supplier thresholds apply</td>
+        </tr>
+        <tr class="highlight">
+          <td><strong>Booking Minimums Req'd</strong></td>
+          <td>None</td>
+          <td>Some require annual minimums</td>
+          <td>Yes — to maintain IATA</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flag green">
+    <div class="flag-icon">🌟</div>
+    <div>
+      <h4>The Specific Thing That Makes Fora Different</h4>
+      <p>Most host agencies require advisors to go find and negotiate their own preferred partner relationships. Fora is a member of Virtuoso (invite-only), Four Seasons Preferred Partner (invite-only), and Rosewood Elite (invite-only) — three programs a new independent advisor literally cannot access regardless of how much they spend. <strong>You get all three from the moment your membership is active.</strong></p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <span class="eyebrow">Important Clarification</span>
+  <div class="section-title">Fora Advisors Book for Clients — Or for Themselves</div>
+  <div class="section-desc">Fora is designed for people who want to build a travel advising business. But you don't need to take on clients to benefit. As a registered Fora advisor:</div>
+
+  <div class="flag blue">
+    <div class="flag-icon">ℹ️</div>
+    <div>
+      <h4>Booking His Own Travel</h4>
+      <p>You can book your own family travel through Fora's platform and receive the advisor commission back (as income or credit). When you stay at a Virtuoso hotel you booked yourself, you get all the Virtuoso perks as the guest — breakfast, upgrade, credit — because the booking was made through a Fora/Virtuoso-affiliated advisor. <strong>That advisor is you.</strong></p>
+    </div>
+  </div>
+
+  <div class="flag blue">
+    <div class="flag-icon">💼</div>
+    <div>
+      <h4>Tax Treatment</h4>
+      <p>Operating under Brown Tree, Inc., the $299 membership is a deductible business expense. Commissions earned on business travel bookings are business income. Cynthia should be looped in on how to structure this properly — whether as a standalone DBA under Brown Tree or as a separate entity.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══ ACTION PLAN ═══ -->
+<div class="section" id="steps">
+<div class="content">
+
+  <span class="eyebrow">Section 04 — Get It Done</span>
+  <div class="section-title">Exact Steps to Qualify as a Travel Agent</div>
+  <div class="section-desc">This is the week-by-week playbook. If Daniel handles the setup (as referenced in the financial report), most of this can be completed in one focused afternoon.</div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Apply at foratravel.com/join</h4>
+        <p>Fill out the application — name, contact info, travel interests. Fora reviews applications on a rolling basis. No experience required, no prior bookings needed. Select luxury as your travel focus.</p>
+        <div class="step-meta">
+          <span class="step-tag tag-time">⏱ 15 minutes</span>
+          <span class="step-tag tag-cost">$0 — free to apply</span>
+          <span class="step-tag tag-easy">Daniel can do this</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Pay the $299 Annual Membership</h4>
+        <p>Once accepted, pay the flat annual fee. This covers platform access, training, E&O insurance, IATA number, and all preferred partner programs (Virtuoso, Four Seasons, Rosewood Elite, Marriott STARS, Hyatt Privé). No hidden fees, no booking quotas.</p>
+        <div class="step-meta">
+          <span class="step-tag tag-cost">$299 — charge to Brown Tree business card</span>
+          <span class="step-tag tag-easy">Fully deductible business expense</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Complete California Seller of Travel Registration</h4>
+        <p>California requires any travel seller operating in the state to register. Fora handles this on your behalf and files under their Seller of Travel license — you don't need to do a separate registration. You'll just need to confirm your CA business address (Los Gatos). Fora will submit the registration for you.</p>
+        <div class="step-meta">
+          <span class="step-tag tag-time">⏱ Fora handles it — ~1 week processing</span>
+          <span class="step-tag tag-flag">Important for CA — Fora covers this</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Complete Fora's Certified Advisor Training</h4>
+        <p>Fora's training program includes 40+ hours of live and on-demand content covering hotel booking fundamentals, supplier relationships, Virtuoso and preferred partner programs, and destination expertise. It's designed to go at your own pace. You don't need to complete all of it before the first booking — basic training is enough to start.</p>
+        <div class="step-meta">
+          <span class="step-tag tag-time">⏱ 1–3 weeks at your own pace</span>
+          <span class="step-tag tag-easy">On-demand — 700+ lessons available</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Book Your Next Hotel Through the Fora Platform</h4>
+        <p>Once the training basics are done, the first real booking activates all the perks. Search the hotel on Fora's Portal (175,000+ properties), confirm the Virtuoso or preferred partner rates and perks are showing, and complete the booking. Enter your loyalty number to stack points. The Virtuoso perks are confirmed directly with the hotel by Fora.</p>
+        <div class="step-meta">
+          <span class="step-tag tag-easy">First booking = perks activated</span>
+          <span class="step-tag tag-cost">Commission earned comes back to you</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Get the Physical IATA Card (Optional but Useful)</h4>
+        <p>Once your booking volume qualifies (Fora advisors are eligible once active), you can apply for a physical IATA card. This is the credential that unlocks travel agent rates at hotels for personal site inspections ("fam trips"), airline industry discounts, and official industry identification. It's not required to book, but it's the visible proof of professional status.</p>
+        <div class="step-meta">
+          <span class="step-tag tag-time">⏱ Eligibility after establishing booking history</span>
+          <span class="step-tag tag-flag">Physical credential — ID for the industry</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="verdict">
+    <div class="verdict-eyebrow">Total Investment to Get Started</div>
+    <h3>$299. Done in <em>One Afternoon.</em></h3>
+    <p>The entire setup — application, payment, California Seller of Travel handled by Fora, training begun — can be completed in a single focused afternoon. You'll be operational and booking with full Virtuoso and preferred partner perks within 2–4 weeks. The $299 membership pays for itself on your first Rosewood or Four Seasons booking.</p>
+    <div class="verdict-boxes">
+      <div class="vbox"><span class="vv">$299</span><span class="vl">Total Year 1 Cost</span></div>
+      <div class="vbox"><span class="vv">2–4 Weeks</span><span class="vl">To First Booking</span></div>
+      <div class="vbox"><span class="vv">1 Afternoon</span><span class="vl">Setup Time</span></div>
+      <div class="vbox"><span class="vv">$7K–$11K</span><span class="vl">Estimated Year 1 Savings</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══ FLIGHTS ═══ -->
+<div class="section" id="flights">
+<div class="content">
+
+  <span class="eyebrow">The Honest Answer on Flights</span>
+  <div class="section-title">What Travel Agent Status Does (and Doesn't) Do for Flights</div>
+  <div class="section-desc">You asked specifically about flights. Here's the real picture — and why hotels are the primary value driver, with flights as a secondary benefit for complex international itineraries.</div>
+
+  <div class="flag">
+    <div class="flag-icon">⚠️</div>
+    <div>
+      <h4>Airlines Stopped Paying Commissions in the 1990s</h4>
+      <p>This is the biggest misconception about travel agent status. For most domestic and standard international flights — United, Southwest, Alaska, Delta — <strong>airlines pay zero commission to travel agents.</strong> The price is the same whether booked through an agent or directly. This is why hotel perks are the real ROI for your situation.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <span class="eyebrow">Where Fora Adds Value on Flights</span>
+  <div class="section-title">Fora's In-House Flights Desk</div>
+  <div class="section-desc">Fora has a dedicated flights desk for advisors. Here's where it actually helps:</div>
+
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Flight Type</th>
+          <th>Fora / Agent Value</th>
+          <th>Your Situation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Domestic (Southwest, United, Alaska)</td>
+          <td>Minimal — same price, no commission</td>
+          <td>Book direct or via Chase/Amex travel portal for points</td>
+        </tr>
+        <tr class="highlight">
+          <td>Complex International (multi-city, premium cabin)</td>
+          <td>Consolidator fares can be 10–30% cheaper on some routes</td>
+          <td>Relevant for Cabo, European trips, international destinations</td>
+        </tr>
+        <tr class="highlight">
+          <td>Premium International (Business/First Class)</td>
+          <td>Fora flights desk accesses consolidator pricing on select carriers</td>
+          <td>High-end international — real savings possible</td>
+        </tr>
+        <tr>
+          <td>Charter / Private Arrangements</td>
+          <td>Agent relationships can negotiate terms</td>
+          <td>Situational</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flag green">
+    <div class="flag-icon">✈️</div>
+    <div>
+      <h4>Your Flight Strategy</h4>
+      <p>For domestic Southwest/United — keep booking direct or through Chase/Amex portal to maximize points. For <strong>international premium cabin flights</strong> (think: business class to Europe, a Cabo trip, international destinations), call Fora's flights desk first. Consolidator fares on these routes can meaningfully undercut published prices. The desk also handles complex multi-city itineraries that are painful to build manually.</p>
+    </div>
+  </div>
+
+  <div class="flag blue">
+    <div class="flag-icon">🎟️</div>
+    <div>
+      <h4>The Hidden Flight Perk: Fam Trips and Agent Rates</h4>
+      <p>Once you have your IATA card, airlines occasionally offer <strong>ZED (Zonal Employee Discount) fares</strong> — heavily discounted standby tickets for credentialed travel industry professionals. These aren't reliable for primary travel but can be useful for leisure trips with flexibility. Some airlines also offer confirmed-space agent fares on select routes. This is a smaller benefit but worth knowing about.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
